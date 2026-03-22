@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSPACE – LOOP 2.0 Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Base Layout ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: 'Exo 2', 'Helvetica Neue', Arial, sans-serif;
+      background: none;
+      color: #F0F0F3;
+      scroll-behavior: smooth;
+      position: relative;
+    }
+
+    /* ===== Background with Fade-In ===== */
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('loop2.jpg'); /* make sure this path is correct */
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      filter: brightness(0.55);
+      z-index: 0;
+      animation: fadeInBg 2.5s ease forwards;
+    }
+
+    @keyframes fadeInBg {
+      0% {
+        opacity: 0;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ===== Global Sections ===== */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    .section-narrow {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h2.section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 24px;
+    }
+
+    .section-title span.highlight {
+      color: #F248B5; /* Smart Pink for LOOP 2.0 */
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      max-width: 640px;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 40px;
+    }
+
+    /* ===== Header ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo img {
+      height: clamp(30px, 5vw, 60px);
+      width: auto;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #F0F0F3;
+      font-weight: 500;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #F248B5;
+    }
+
+    .button-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .trial-btn, .login-btn, .cta-btn, .form-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .trial-btn {
+      background: transparent;
+      border: 2px solid #F248B5;
+      color: #F248B5;
+    }
+
+    .trial-btn:hover {
+      background: #19B2E5;
+      border-color: #19B2E5;
+      color: #0B0D17;
+      transform: scale(1.05);
+    }
+
+    .login-btn {
+      background: #F248B5;
+      color: #F0F0F3;
+    }
+
+    .login-btn:hover {
+      background: #19B2E5;
+      color: #0B0D17;
+      transform: scale(1.05);
+    }
+
+    /* ===== Hero Section ===== */
+    #hero {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      padding-right: 10%;
+      padding-left: 45%;
+    }
+
+    .hero-content {
+      max-width: 640px;
+      text-align: left;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #19B2E5;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeTextIn 1.5s ease 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4vw + 1rem, 3rem);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #F0F0F3;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeTextIn 1.8s ease 0.2s forwards;
+    }
+
+    .hero-title span {
+      color: #F248B5;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeTextIn 1.8s ease 0.4s forwards;
+    }
+
+    .hero-subline {
+      font-size: 0.95rem;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 26px;
+      opacity: 0;
+      animation: fadeTextIn 1.8s ease 0.7s forwards;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeTextIn 1.8s ease 0.9s forwards;
+    }
+
+    .cta-btn {
+      background: #19B2E5;
+      color: #0B0D17;
+      border: 2px solid #19B2E5;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta-btn:hover {
+      background: #F248B5;
+      border-color: #F248B5;
+      color: #F0F0F3;
+      transform: scale(1.05);
+    }
+
+    .hero-secondary-link {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .hero-secondary-link a {
+      color: #F0F0F3;
+      text-decoration: underline;
+      text-decoration-color: rgba(240,240,243,0.4);
+      text-underline-offset: 3px;
+    }
+
+    .hero-secondary-link a:hover {
+      color: #F248B5;
+    }
+
+    @keyframes fadeTextIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Feature Section (Product) ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: rgba(11, 13, 23, 0.65);
+      border-radius: 12px;
+      padding: 20px 20px 22px;
+      border: 1px solid rgba(240, 240, 243, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #19B2E5; /* So So Blue */
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .product-meta {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 18px;
+    }
+
+    /* ===== Philosophy Section ===== */
+    .philosophy-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .philosophy-main {
+      flex: 2;
+      min-width: 260px;
+    }
+
+    .philosophy-aside {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      border-left: 1px solid rgba(240, 240, 243, 0.18);
+      padding-left: 18px;
+    }
+
+    .philosophy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 178, 229, 0.6);
+      color: #19B2E5;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== References / Social Proof ===== */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .stat-highlight {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .industries-list {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    .quote-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-left: 3px solid #F248B5;
+      background: rgba(11, 13, 23, 0.55);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    .quote-box span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* ===== About Section ===== */
+    .about-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .about-col {
+      flex: 1;
+      min-width: 260px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    /* ===== Demo / Signup Section ===== */
+    #demo {
+      padding-bottom: 90px;
+    }
+
+    .demo-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .demo-text {
+      flex: 1;
+      min-width: 260px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .demo-form-wrapper {
+      flex: 1;
+      min-width: 260px;
+      max-width: 400px;
+      background: rgba(11, 13, 23, 0.75);
+      border-radius: 12px;
+      padding: 20px 20px 22px;
+      border: 1px solid rgba(240, 240, 243, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .demo-form-wrapper h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .demo-form-wrapper p {
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    form.demo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: rgba(11, 13, 23, 0.9);
+      border: 1px solid rgba(240, 240, 243, 0.2);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: #F0F0F3;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(240, 240, 243, 0.5);
+    }
+
+    .form-btn {
+      margin-top: 6px;
+      background: #F248B5;
+      color: #F0F0F3;
+      border: 2px solid #F248B5;
+    }
+
+    .form-btn:hover {
+      background: #19B2E5;
+      border-color: #19B2E5;
+      color: #0B0D17;
+      transform: translateY(-1px);
+    }
+
+    .demo-success {
+      display: none;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(25, 178, 229, 0.12);
+      border: 1px solid rgba(25, 178, 229, 0.6);
+    }
+
+    /* ===== Floating Feature Bubble ===== */
+    .feature-bubble {
+      position: fixed;
+      bottom: 80px;
+      left: 80px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0B0D17;
+      padding: 20px;
+      background: linear-gradient(270deg, #F248B5, #19B2E5);
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite, floatBubble 3s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(242, 72, 181, 0.5);
+      z-index: 1;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .feature-bubble.hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.75rem;
+      opacity: 0.85;
+      position: relative;
+      z-index: 1;
+      color: #F0F0F3;
+    }
+
+    footer a {
+      color: #F0F0F3;
+      text-decoration: none;
+      margin: 0 4px;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #F248B5;
+    }
+
+    /* ===== Focus States (Accessibility) ===== */
+    a:focus,
+    button:focus,
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #19B2E5;
+      outline-offset: 2px;
+    }
+
+    /* ===== Responsive Adjustments ===== */
+    @media (max-width: 1200px) {
+      #hero {
+        padding-left: 35%;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      header {
+        padding: 20px;
+      }
+
+      nav ul {
+        gap: 20px;
+      }
+
+      #hero {
+        padding: 80px 10% 60px;
+        min-height: auto;
+        align-items: flex-start;
+      }
+
+      .hero-content {
+        text-align: center;
+        margin: 0 auto;
+      }
+
+      .hero-cta-group {
+        justify-content: center;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature-bubble {
+        width: 110px;
+        height: 110px;
+        bottom: 40px;
+        left: 30px;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .philosophy-layout,
+      .about-columns,
+      .demo-layout,
+      .stats-row {
+        flex-direction: column;
+      }
+
+      .philosophy-aside {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(240, 240, 243, 0.18);
+        padding-top: 18px;
+      }
+
+      .feature-bubble {
+        display: none; /* hide on small screens */
+      }
+
+      section {
+        padding: 60px 8%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 50px 6%;
+      }
+
+      nav ul {
+        gap: 14px;
+        font-size: 0.9rem;
+      }
+
+      .button-group {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background"></div>
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="YSPACE Logo" loading="lazy">
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#product">Product</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <div class="button-group">
+      <button class="trial-btn" aria-label="Start free trial">Start Free Trial</button>
+      <button class="login-btn" aria-label="Login">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">FOR TRANSFORMATION LEADERS</div>
+        <h1 class="hero-title">
+          <span>LOOP 2.0</span> by YSPACE<br>
+          Transform Earth. Transform Fast.
+        </h1>
+        <p class="hero-tagline">
+          LOOP 2.0 is the immersive simulation platform for organizations that need the fastest transformation ever – without the need to move to Mars.
+        </p>
+        <p class="hero-subline">
+          Replace years of slide decks and workshops with a few intense loops: real-time culture diagnostics, high-stakes leadership simulations, and AI-guided transformation blueprints – all in one experience.
+        </p>
+        <div class="hero-cta-group">
+          <a class="cta-btn" href="#demo" aria-label="Book your LOOP 2.0 demo">
+            Book your demo
+          </a>
+          <div class="hero-secondary-link">
+            or <a href="#product">see how LOOP 2.0 works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product / Features -->
+    <section id="product">
+      <div class="section-narrow">
+        <h2 class="section-title">What <span class="highlight">LOOP 2.0</span> delivers</h2>
+        <p class="section-subtitle">
+          Built for transformation leaders who need clarity, speed, and evidence – not another 200-page concept that dies in a drawer.
+        </p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>Real-time implementation dashboard</h3>
+            <p>
+              See how teams actually behave under pressure. LOOP 2.0 turns simulated decisions into live culture metrics – so you can track progress across units, leadership levels, and time.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Immersive leadership simulations</h3>
+            <p>
+              Put your leaders into a realistic, high-stakes environment that mirrors your real transformation challenges. No theory, no role-play – just decisions, trade-offs, and consequences.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>AI-based transformation blueprinting</h3>
+            <p>
+              LOOP 2.0 analyzes behavior patterns, bottlenecks, and blind spots and translates them into concrete interventions, focus areas, and implementation roadmaps for your next transformation wave.
+            </p>
+          </article>
+        </div>
+
+        <p class="product-meta">
+          Designed for enterprise-scale transformations across industries: from strategy resets and culture shifts to large-scale operating model changes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="philosophy">
+      <div class="section-narrow philosophy-layout">
+        <div class="philosophy-main">
+          <h2 class="section-title">Why we stay on Earth</h2>
+          <p class="section-subtitle">
+            Space might be the future of humanity – but your transformation can’t wait for Mars. LOOP 2.0 is built on one simple belief: the hardest environment is not outer space, it’s your organization.
+          </p>
+          <p>
+            Instead of explaining change in slide decks, LOOP 2.0 lets people live through the consequences of their decisions in a controlled, yet emotionally real simulation. Teams experience the frictions, politics, trade-offs, and time pressure that usually take years to surface – compressed into days or even hours.
+          </p>
+          <p>
+            That’s why LOOP 2.0 doesn’t just “raise awareness”. It rewires how leaders and teams act when things get messy: when data is incomplete, when stakeholders disagree, and when the pressure to deliver is high.
+          </p>
+        </div>
+        <aside class="philosophy-aside">
+          <div class="philosophy-pill">Earth-first transformation</div>
+          <p>
+            While others dream about colonizing Mars, we focus on the only planet where your people, customers, and P&amp;L actually live.
+          </p>
+          <p>
+            LOOP 2.0 gives you a safe space to stress-test strategy, culture, and leadership – before you commit millions to a rollout.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- References / Social Proof -->
+    <section id="references">
+      <div class="section-narrow">
+        <h2 class="section-title">Proven across industries</h2>
+        <p class="section-subtitle">
+          LOOP has already been experienced by transformation programs across sectors – from highly regulated environments to fast-moving consumer markets.
+        </p>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-highlight">75,000+ satisfied LOOP users</div>
+            <p class="industries-list">
+              From industries including Automotive, Pharma, Public Sector, FMCG, Retail, Global NGO, and Education.
+            </p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          “LOOP 2.0 is a game changer for every transformation process.”
+          <span>CEO, global pharma company with 14k+ employees</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-narrow about-columns">
+        <div class="about-col">
+          <h2 class="section-title">About YSPACE</h2>
+          <p>
+            YSPACE builds immersive simulation technology to make transformation tangible, measurable, and radically faster. Our LOOP platform compresses years of culture and leadership dynamics into short, intense experiences that expose what really drives – or blocks – change.
+          </p>
+          <p>
+            We collaborate with enterprises, public institutions, and NGOs that face high stakes: climate transition, digital disruption, geopolitical pressure, or large-scale restructuring.
+          </p>
+        </div>
+        <div class="about-col">
+          <p>
+            With LOOP 2.0, we bring together simulation design, organizational science, and AI. The result: transformation programs that don’t just look good on paper, but actually change how people decide and act where it matters.
+          </p>
+          <p>
+            Our mission is simple: prove that sustainable organizational change is possible here on Earth – at the speed the next decade demands.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo / Signup -->
+    <section id="demo">
+      <div class="section-narrow demo-layout">
+        <div class="demo-text">
+          <h2 class="section-title">Book your LOOP 2.0 demo</h2>
+          <p class="section-subtitle">
+            See how LOOP 2.0 would stress-test your next transformation – with your reality, your leadership team, and your constraints.
+          </p>
+          <p>
+            In a 45–60 minute demo session, we walk you through a sample LOOP 2.0 scenario, show live culture diagnostics, and explore how AI-based blueprinting could plug into your existing transformation setup.
+          </p>
+        </div>
+
+        <div class="demo-form-wrapper">
+          <h3>Request a demo session</h3>
+          <p>
+            Share a few details and we’ll get back to you with potential dates and a tailored demo outline.
+          </p>
+          <form class="demo-form" id="demo-form">
+            <div class="form-field">
+              <label for="email">Work email*</label>
+              <input type="email" id="email" name="email" required placeholder="you@company.com">
+            </div>
+            <div class="form-field">
+              <label for="company">Company / Organization</label>
+              <input type="text" id="company" name="company" placeholder="Your organization">
+            </div>
+            <div class="form-field">
+              <label for="role">Your role</label>
+              <input type="text" id="role" name="role" placeholder="e.g. Head of Transformation">
+            </div>
+            <div class="form-field">
+              <label for="focus">What’s your next big transformation focus?</label>
+              <textarea id="focus" name="focus" rows="3" placeholder="Optional – helpful for tailoring the demo"></textarea>
+            </div>
+            <button type="submit" class="form-btn">Book your demo</button>
+          </form>
+          <div class="demo-success" id="demo-success">
+            Thank you. This is a prototype demo request – no data is stored yet. In a live setup, this would trigger a scheduling flow for your LOOP 2.0 demo.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="feature-bubble">
+    Know exactly how fast you’re changing.<br>Only with LOOP 2.0.
+  </div>
+
+  <footer aria-label="Site footer">
+    <p>
+      © 2026 YSPACE GmbH · 
+      <a href="/legal-notice">Legal Notice</a> · 
+      <a href="/privacy-policy">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Demo form prototype behavior (no backend)
+      var form = document.getElementById('demo-form');
+      var success = document.getElementById('demo-success');
+
+      if (form && success) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          form.style.display = 'none';
+          success.style.display = 'block';
+        });
+      }
+
+      // Feature bubble hide-on-scroll behavior
+      var bubble = document.querySelector('.feature-bubble');
+      var hero = document.getElementById('hero');
+      var threshold = hero ? hero.offsetHeight * 0.3 : 150; // after ~30% of hero height
+
+      function handleScroll() {
+        if (!bubble) return;
+        if (window.scrollY > threshold) {
+          bubble.classList.add('hidden');
+        } else {
+          bubble.classList.remove('hidden');
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll);
+      handleScroll(); // initial check
+    });
+  </script>
+</body>
+</html>
